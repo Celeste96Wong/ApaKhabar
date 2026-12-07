@@ -17,13 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "data" / "news"
 MYT = timezone(timedelta(hours=8))
 WINDOW_HOURS = 26
-PER_DAY = 30
+PER_DAY = 40
 
 # 直连媒体 RSS：带简介，也提供中文新闻。抓不到的会自动跳过。
 OUTLET_FEEDS = [
-    ("zh", "星洲日报", "https://www.sinchew.com.my/feed/"),
-    ("zh", "中国报", "https://www.chinapress.com.my/feed/"),
-    ("zh", "东方日报", "https://www.orientaldaily.com.my/feed"),
     ("en", "Free Malaysia Today", "https://www.freemalaysiatoday.com/feed/"),
     ("en", "Malay Mail", "https://www.malaymail.com/feed/rss/malaysia"),
     ("en", "The Star", "https://www.thestar.com.my/rss/News/Nation"),
@@ -31,6 +28,8 @@ OUTLET_FEEDS = [
 ]
 # Google 新闻头条：决定“哪些算重大”
 TOP_FEEDS = ["https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"]
+# 中文媒体的 RSS 有防机器人验证，改用 Google 新闻按网站搜索（只有标题，没有简介）
+ZH_FEEDS = [("星洲日报", "sinchew.com.my"), ("中国报", "chinapress.com.my"), ("东方日报", "orientaldaily.com.my"), ("当今大马", "malaysiakini.com/zh")]
 
 MY_OUTLETS = ["nst online", "new straits times", "the star", "malaysiakini", "malay mail", "bernama",
     "free malaysia today", "the edge", "the sun", "vibes", "sinar", "harian metro", "berita harian", "utusan",
@@ -110,7 +109,8 @@ def main():
     outlet = []
     for lang, name, url in OUTLET_FEEDS:
         try:
-            got = [x for x in parse(fetch(url)) if x[3] >= cutoff][:8]
+            got = [x for x in parse(fetch(url)) if x[3] >= cutoff
+                   and not re.search(r"/(world|leisure|lifestyle|sports?|entertainment)/", x[1])][:8]
         except Exception as e:
             print(f"[跳过] {name}: {e}", file=sys.stderr)
             continue
@@ -137,6 +137,17 @@ def main():
                                     "summary": "", "lang": "zh" if has_zh(t) else "en"})
         except Exception as e:
             print(f"[跳过] Google 头条: {e}", file=sys.stderr)
+    # 2b) 中文：每家取前 4 条
+    for name, site in ZH_FEEDS:
+        u = "https://news.google.com/rss/search?q=site:" + site + "+when:1d&hl=zh-CN&gl=MY&ceid=MY:zh-Hans"
+        try:
+            got = [x for x in parse(fetch(u)) if x[3] >= cutoff][:4]
+        except Exception as e:
+            print(f"[跳过] {name}: {e}", file=sys.stderr); continue
+        print(f"{name}: {len(got)} 条")
+        for t, l, d, dt in got:
+            t = t.rsplit(" - ", 1)[0] if " - " in t else t
+            picked.append({"title": t, "source": name, "link": l, "published": dt.isoformat(timespec="seconds"), "summary": "", "lang": "zh"})
     # 3) 再补上直连媒体各自的头几条（中文新闻主要来自这里）
     picked += list(by_key.values())
 
