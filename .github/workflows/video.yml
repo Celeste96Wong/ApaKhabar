@@ -1,0 +1,37 @@
+name: 一键出片
+on:
+  push:
+    paths: ["video/scripts/*.json"]
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "脚本文件（留空 = 最新一份）"
+        required: false
+      vertical:
+        description: "同时出 Shorts 直版"
+        type: boolean
+        default: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk librsvg2-bin
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install edge-tts pillow
+      - name: 出片
+        run: |
+          S="${{ github.event.inputs.script }}"
+          [ -z "$S" ] && S=$(ls -t video/scripts/*.json | head -1)
+          echo "脚本：$S"
+          python video/make_video.py "$S"
+          if [ "${{ github.event.inputs.vertical }}" != "false" ]; then python video/make_video.py "$S" --vertical; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            video/out/*.mp4
+            video/out/*.srt
+            video/out/*.txt
+          retention-days: 30
