@@ -35,14 +35,15 @@ td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font
 <body>
 <header>
   <div class="brand"><img src="logo.svg" alt="ApaKhabar Lah logo" width="64" height="64"><div><h1>ApaKhabar Lah</h1><div class="tag-line">kopi · teh · cerita semasa</div></div></div>
-  <p>每条只讲四件事：发生了什么 · 影响谁 · 你要做什么 · 截止日期</p>
+  <p id="sub"></p>
 </header>
 <main>
   <div class="tabs">
-    <button class="chip on" data-view="feed">最新指引</button>
+    <button class="chip on" data-view="news">今日要闻</button>
+    <button class="chip" data-view="feed">影响与行动指引</button>
     <button class="chip" data-view="deadlines">截止日期</button>
   </div>
-  <input id="q" placeholder="搜索：STR、报税、EPF、护照…">
+  <input id="q" placeholder="搜索新闻或指引：STR、报税、EPF、护照…">
   <div class="filters" id="cats"></div>
   <div id="out"></div>
 </main>
@@ -51,7 +52,7 @@ td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font
 </footer>
 <script>
 const CATS=["全部","钱包与补助","税务与公积金","证件与交通","工作与权益","生活与公共服务","重要日期"];
-let items=[],heads={items:[]},view="feed",cat="全部",q="";
+let items=[],heads={items:[]},view="news",cat="全部",topic="全部",q="";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kuala_Lumpur"})).setHours(0,0,0,0);
@@ -69,16 +70,31 @@ function card(it){return `<article class="card" id="${esc(it.id)}">
   <div class="sec src"><b>来源 · 更新于 ${esc(it.updated)}</b>${(it.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`).join("")}</div>
 </article>`}
 function ago(t){const m=Math.round((Date.now()-new Date(t))/6e4);return m<60?`${m} 分钟前`:m<1440?`${Math.round(m/60)} 小时前`:`${Math.round(m/1440)} 天前`}
-function newsBlock(){const L=heads.items.filter(h=>!q||h.title.toLowerCase().includes(q));if(!L.length)return"";
-  const li=a=>a.map(h=>`<li><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a><small>${esc(h.source)} · ${ago(h.published)}</small></li>`).join("");
-  const zh=L.filter(h=>h.lang==="zh"),en=L.filter(h=>h.lang!=="zh");
-  return `<section class="news"><h3>今日大马要闻 <small>每天自动更新 3 次${heads.updated?" · 最近 "+ago(heads.updated):""}</small></h3>${zh.length?`<ul>${li(zh.slice(0,10))}</ul>`:""}${en.length?`<h3>English headlines</h3><ul>${li(en.slice(0,10))}</ul>`:""}</section>`}
+const TOPICS={"政治":/parliament|dewan|minister|menteri|pm |anwar|election|pru|umno|pkr|dap|pas |bersatu|cabinet|govt|government|国会|部长|首相|选举|政府/i,
+ "经济与钱包":/ringgit|rm\d|price|harga|tax|cukai|epf|kwsp|subsid|sara|str |budget|bajet|economy|ekonomi|bank|stock|bursa|petrol|ron95|toll|tol |salary|gaji|令吉|经济|税|补贴|油价|公积金/i,
+ "社会与治安":/police|polis|court|mahkamah|charged|arrest|dead|death|crash|accident|fire|flood|banjir|macc|sprm|refugee|scam|警|法庭|车祸|水灾|诈骗|死/i,
+ "教育":/school|sekolah|spm|stpm|student|pelajar|universit|teacher|guru|学校|学生|教育|老师/i,
+ "体育":/badminton|football|bola|harimau|sukan|olymp|sea games|match|champion|title|羽球|足球|体育/i};
+function topicOf(h){for(const[k,r]of Object.entries(TOPICS))if(r.test(h.title))return k;return "其他"}
+function ncard(h){return `<article class="card">
+  <div class="meta"><span class="tag">${esc(h.topic)}</span><span>${esc(h.source)}</span><span>· ${ago(h.published)}</span></div>
+  <h2>${esc(h.title)}</h2>
+  <div class="sec src"><a href="${esc(h.link)}" target="_blank" rel="noopener">阅读原文 ↗</a></div>
+</article>`}
+function newsView(){const L=heads.items.map(h=>({...h,topic:topicOf(h)}));
+  const T=["全部",...Object.keys(TOPICS),"其他"].filter(t=>t==="全部"||L.some(h=>h.topic===t));
+  $("#cats").innerHTML=T.map(t=>`<button class="chip ${t===topic?"on":""}" data-topic="${t}">${t}${t==="全部"?"":" "+L.filter(h=>h.topic===t).length}</button>`).join("");
+  const F=L.filter(h=>(topic==="全部"||h.topic===topic)&&(!q||h.title.toLowerCase().includes(q)));
+  const up=heads.updated?new Date(heads.updated).toLocaleString("zh-CN",{timeZone:"Asia/Kuala_Lumpur",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  return `<div class="h2t">${up?`更新于 ${up} · `:""}每天早上 7 点更新，共 ${L.length} 条</div>`+(F.length?F.map(ncard).join(""):`<p class="empty">没有符合的新闻</p>`)}
 function render(){
+  $("#sub").textContent=view==="news"?"每天早上 7 点，整理过去一天马来西亚的重大新闻":"每条只讲四件事：发生了什么 · 影响谁 · 你要做什么 · 截止日期";
+  if(view==="news"){$("#out").innerHTML=newsView();return}
   $("#cats").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
   const list=items.filter(match);
   if(view==="feed"){
     const s=[...list].sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
-    $("#out").innerHTML=(cat==="全部"?newsBlock():"")+(cat==="全部"&&s.length?`<div class="h2t">影响与行动指引</div>`:"")+(s.length?s.map(card).join(""):`<p class="empty">没有符合的内容</p>`);
+    $("#out").innerHTML=(s.length?s.map(card).join(""):`<p class="empty">没有符合的内容</p>`);
   }else{
     const d=list.filter(i=>i.deadline&&daysLeft(i.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline));
     $("#out").innerHTML=d.length?`<table><tr><th>截止</th><th>事项</th><th>剩余</th></tr>${d.map(i=>`<tr><td>${esc(i.deadline)}</td><td><a href="#${esc(i.id)}" data-jump="${esc(i.id)}">${esc(i.title)}</a></td><td class="due">${daysLeft(i.deadline)} 天</td></tr>`).join("")}</table>`:`<p class="empty">目前没有即将到期的事项</p>`;
@@ -87,6 +103,7 @@ function render(){
 document.addEventListener("click",e=>{const t=e.target;
   if(t.dataset.view){view=t.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b===t));render()}
   if(t.dataset.cat){cat=t.dataset.cat;render()}
+  if(t.dataset.topic){topic=t.dataset.topic;render()}
   if(t.dataset.jump){view="feed";document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view==="feed"));render()}});
 $("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
 Promise.all([fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()),fetch("data/headlines.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]}))]).then(([d,h])=>{items=d;heads=h;render()}).catch(()=>{$("#out").innerHTML=`<p class="empty">内容加载失败</p>`});

@@ -1,9 +1,7 @@
 name: 每日抓取新闻标题
 on:
   schedule:
-    - cron: "17 23 * * *"   # 马来西亚时间 07:17
-    - cron: "17 4 * * *"    # 12:17
-    - cron: "17 10 * * *"   # 18:17
+    - cron: "0 23 * * *"   # 马来西亚时间每天早上 07:00
   workflow_dispatch: {}
 permissions:
   contents: write

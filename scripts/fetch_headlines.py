@@ -1,5 +1,5 @@
 """抓取马来西亚每日重大新闻（Google 新闻“头条”已按重要性排序），写入 data/headlines.json。
-每次覆盖，只保留最近 36 小时，中英文各取前 15 条。"""
+每次覆盖，只保留过去一天（26 小时，留一点缓冲），中英文各取前 15 条。"""
 import json, sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -17,7 +17,7 @@ MY_OUTLETS = ["nst online", "new straits times", "the star", "malaysiakini", "ma
     "lowyat", "soyacincau", "daily express", "borneo post", "dayak daily", "businesstoday", "focus malaysia",
     "星洲", "东方", "東方", "南洋", "光华", "光明", "中国报", "当今大马", "sin chew", "oriental daily", "china press", "kwongwah"]
 def is_my(src): return any(k in src.lower() for k in MY_OUTLETS)
-cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
+cutoff = datetime.now(timezone.utc) - timedelta(hours=26)
 out, seen = [], set()
 for lang, url in FEEDS:
     try:
