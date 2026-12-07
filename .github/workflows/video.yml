@@ -7,6 +7,8 @@ on:
       script:
         description: "脚本文件（留空 = 最新一份）"
         required: false
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,3 +33,11 @@ jobs:
             video/out/*.srt
             video/out/*.txt
           retention-days: 30
+      - name: 发布成可直接下载的 mp4（GitHub Release）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          W=$(ls video/out/*-long.mp4 | head -1 | xargs basename | sed 's/-long.mp4//')
+          gh release delete "video-$W" -y --cleanup-tag 2>/dev/null || true
+          gh release create "video-$W" video/out/$W-long.mp4 video/out/$W-short.mp4 video/out/$W-youtube.txt video/out/$W-long.srt video/out/$W-short.srt \
+            --title "影片 $W" --notes "一周大马 5 件事 · $W" --latest=false
