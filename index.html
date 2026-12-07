@@ -140,7 +140,7 @@ J("data/versions.json").then(v=>{$("#ver").textContent=`${v[0].version} · ${v[0
   $("#log").innerHTML=`<b>版本记录</b>`+v.map(x=>`<h4>${esc(x.version)} · ${esc(x.date)}</h4><ul>${x.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`).join("")+
   `<p><a href="https://github.com/Celeste96Wong/ApaKhabar/commits/main" target="_blank" rel="noopener">在 GitHub 查看所有改动 ↗</a></p>`}).catch(()=>{});
 Promise.all([J("data/items.json").catch(()=>[]),J("data/news/index.json").catch(()=>({weeks:[]}))]).then(([d,ix])=>{
-  items=d;weeks=ix.weeks||[];if(weeks.length)return loadWeek(weeks[0].week);render()});
+  items=d;weeks=ix.weeks||[];const want=new URLSearchParams(location.search).get("week");const w=weeks.find(x=>x.week===want)||weeks[0];if(w)return loadWeek(w.week);render()});
 </script>
 </body>
 </html>

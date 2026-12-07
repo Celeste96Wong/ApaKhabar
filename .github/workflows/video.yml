@@ -7,10 +7,6 @@ on:
       script:
         description: "脚本文件（留空 = 最新一份）"
         required: false
-      vertical:
-        description: "同时出 Shorts 直版"
-        type: boolean
-        default: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,13 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install edge-tts pillow
-      - name: 出片
+      - name: 出片（横版长片 + 1 分钟直版 + YouTube 描述）
         run: |
           S="${{ github.event.inputs.script }}"
           [ -z "$S" ] && S=$(ls -t video/scripts/*.json | head -1)
           echo "脚本：$S"
           python video/make_video.py "$S"
-          if [ "${{ github.event.inputs.vertical }}" != "false" ]; then python video/make_video.py "$S" --vertical; fi
+          cat video/out/*-photos.txt
       - uses: actions/upload-artifact@v4
         with:
           name: video
