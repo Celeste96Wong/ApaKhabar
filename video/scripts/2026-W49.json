@@ -1,0 +1,457 @@
+{
+ "episode": {
+  "week": "2026-W49",
+  "title": "一周大马 5 件事",
+  "range_zh": "11月30日–12月6日",
+  "range_full": "2026 年 11 月 30 日（星期一）至 12 月 6 日（星期日）",
+  "title_long": "SARA 月底作废、SPM 泄题案、年底 KLIA 最挤两天｜一周大马 5 件事（11/30–12/6）",
+  "title_short": "这 5 件大马事，跟你有关！SARA 月底作废、KLIA 最挤两天…｜一周大马 #Shorts",
+  "intro": "每周一，用几分钟总结上一周大马跟你有关的事：发生了什么、跟你有什么关系、你要做什么。本集总结 11 月 30 日至 12 月 6 日，并加上 12 月 7 日发布前的最新消息：SARA 余额 12 月 31 日作废、SPM 泄题案三名教师被控、年底 KLIA 最繁忙的两天、首相谈私人医院收费、新一代 MyKad 要不要换。"
+ },
+ "voice": "zh-CN-XiaoxiaoNeural",
+ "rate": "+8%",
+ "short_rate": "+15%",
+ "readings": {
+  "RM100": "一百令吉",
+  "RM300": "三百令吉",
+  "RM200": "两百令吉",
+  "RM": "令吉",
+  "KLIA2": "K L I A 2",
+  "KLIA": "K L I A",
+  "MyKad": "My Card",
+  "JPN": "J P N",
+  "SPM": "S P M",
+  "SMK": "S M K",
+  "NFC": "N F C",
+  "e-gate": "电子闸门",
+  "KPP": "K P P",
+  "KPT": "K P T",
+  "Touch 'n Go": "Touch and Go"
+ },
+ "hashtags": "#马来西亚 #大马新闻 #SARA #SPM #KLIA #MyKad #ApaKhabarLah",
+ "stories": [
+  {
+   "tag": "钱包与补助",
+   "date_zh": "12月5日更新",
+   "title": "SARA 余额 12 月 31 日作废",
+   "sources": [
+    {
+     "name": "Bernama",
+     "url": "https://www.bernama.com/bm/am/news.php?id=2635503"
+    },
+    {
+     "name": "财政部",
+     "url": "https://mof.gov.my/portal/en/news/press-citations/nearly-rm200-mln-disbursed-as-two-million-citizens-redeem-sara-aid-amir-hamzah"
+    },
+    {
+     "name": "The Edge",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFA5LVR0b3NBc2I2Tnd0bGpQSDFBNTI0SjVxMlJNdDQxQjNkNkR3R05oVkkxcEx0a1RMaDZ"
+    }
+   ]
+  },
+  {
+   "tag": "教育",
+   "date_zh": "12月7日 · 发布前最新",
+   "title": "SPM 泄题案：3 名教师被控",
+   "sources": [
+    {
+     "name": "Malay Mail",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/07/three-teachers-plead-not-guilty-to-charges-over-spm-paper-leak/246288"
+    },
+    {
+     "name": "Malay Mail（重考日期）",
+     "url": "https://malaymail.com/news/malaysia/2026/12/02/spm-paper-leak-affected-candidates-to-resit-exams-from-jan-11-to-21/245686"
+    },
+    {
+     "name": "FMT",
+     "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/07/3-men-claim-trial-to-leaking-spm-papers"
+    }
+   ]
+  },
+  {
+   "tag": "出行",
+   "date_zh": "12月7日 · 发布前最新",
+   "title": "年底 KLIA 预计 550 万人次",
+   "sources": [
+    {
+     "name": "Malay Mail",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/07/klia-braces-for-55-million-passengers-over-year-end-holidays-flags-dec-18-19-as-busiest-days/246274"
+    }
+   ]
+  },
+  {
+   "tag": "健康",
+   "date_zh": "12月7日 · 发布前最新",
+   "title": "首相：私人医院不能过度牟利",
+   "sources": [
+    {
+     "name": "Malay Mail",
+     "url": "https://www.malaymail.com/news/malaysia/2026/12/07/govt-cannot-allow-private-hospitals-to-drive-up-medical-costs-with-excessive-profits-says-anwar/246277"
+    }
+   ]
+  },
+  {
+   "tag": "证件",
+   "date_zh": "9月17日起发放",
+   "title": "新一代 MyKad：不用急着换",
+   "sources": [
+    {
+     "name": "Bernama",
+     "url": "https://bernama.com/en/region/news.php?id=2608589"
+    },
+    {
+     "name": "Bernama（旧卡须更换）",
+     "url": "https://bernama.com/en/news.php?id=2563437"
+    },
+    {
+     "name": "JPN 官网",
+     "url": "https://www.jpn.gov.my"
+    }
+   ]
+  }
+ ],
+ "long": [
+  {
+   "layout": "cover",
+   "say": "Apa khabar！欢迎来到 ApaKhabar Lah。今天是十二月七号星期一，我们来总结上一周，十一月三十号到十二月六号，跟你有关的五件事，也会加上今天早上刚出来的最新消息：SARA 余额月底作废、SPM 泄题案开审、年底机场最挤的两天、首相谈私人医院收费，还有新一代 MyKad 到底要不要换。我们开始。"
+  },
+  {
+   "layout": "photo",
+   "story": 0,
+   "photo": "Malaysia supermarket",
+   "heading": "SARA 余额 12 月 31 日作废",
+   "sub": "MyKad 里的补助，用不完就没了",
+   "say": "第一件，跟你的钱包有关。政府发的 SARA 补助，不是发现金，而是直接存进你的 MyKad。今年有两种：一种是每月 SARA，给 STR 的受惠者；另一种是 SARA Untuk Semua，十八岁以上的公民每人一百令吉。"
+  },
+  {
+   "layout": "stat",
+   "story": 0,
+   "value": "<5%",
+   "label": "全国还没用掉的 SARA 额度",
+   "note": "副财政部长 11 月在国会表示，超过 95% 的额度已经用掉。媒体在 12 月 5 日报道，兑换率已达 98%，还有约 RM2 亿没有用掉。",
+   "say": "副财长在国会透露，全国超过百分之九十五的额度已经用掉，没用的不到百分之五。到了十二月五号，有媒体报道兑换率已经达到百分之九十八，但还有大约两亿令吉没有用。"
+  },
+  {
+   "layout": "timeline",
+   "story": 0,
+   "heading": "SARA Untuk Semua 时间线",
+   "items": [
+    [
+     "2 月 9 日",
+     "每人 RM100 存入 MyKad，开始可以用"
+    ],
+    [
+     "11 月 17 日",
+     "副财长在国会提醒：余额须在年底前用完"
+    ],
+    [
+     "12 月 31 日",
+     "最后一天，余额不能带到 2027 年"
+    ]
+   ],
+   "say": "时间线是这样的：SARA Untuk Semua 从二月九号开始可以用，有效期到十二月三十一号。政府已经说明，余额不能带到明年。去年没被用掉的大约一亿五千万令吉，后来转去帮助弱势群体。"
+  },
+  {
+   "layout": "list",
+   "story": 0,
+   "heading": "你要做什么",
+   "items": [
+    "带 MyKad 到有 SARA（Rakan Niaga SARA）标志的超市或杂货店",
+    "在收银台出示 MyKad，就会从余额扣款",
+    "不确定剩多少，付款时请收银员帮你查",
+    "提醒家里长辈：12 月 31 日前用完"
+   ],
+   "say": "所以你要做的很简单：带上 MyKad，去有 SARA 标志的超市或杂货店，在收银台出示 MyKad 就可以扣款。不知道还剩多少的话，付款时请收银员帮你查。也记得提醒家里的长辈，十二月三十一号之前用完。"
+  },
+  {
+   "layout": "photo",
+   "story": 1,
+   "photo": "Ipoh city",
+   "heading": "SPM 泄题案：3 名教师被控",
+   "sub": "怡保地庭 · 每人 8 项控状 · 全部不认罪",
+   "say": "第二件，今年 SPM 的泄题案，有了新进展。就在今天，十二月七号，三名教师在怡保地庭被控，每人面对八项控状，三人都不认罪。"
+  },
+  {
+   "layout": "timeline",
+   "story": 1,
+   "heading": "事件经过",
+   "items": [
+    [
+     "11 月 16–30 日",
+     "涉嫌在怡保 SMK Pinji 保险库非法保留 8 份考卷"
+    ],
+    [
+     "12 月 2 日",
+     "考试局宣布：受影响科目须重考或改期"
+    ],
+    [
+     "12 月 4 日",
+     "教育部考虑推迟 2027 年中一开学"
+    ],
+    [
+     "12 月 7 日",
+     "3 名教师在怡保地庭被控，不准保释"
+    ]
+   ],
+   "say": "整理一下经过。控状指出，十一月十六号到三十号之间，涉案教师在怡保 SMK Pinji 的保险库，非法保留了八份 SPM 考卷。十二月二号，考试局宣布受影响的科目要重考或改期。十二月四号，教育部表示正在考虑推迟明年中一的开学，让考生有更多时间准备。"
+  },
+  {
+   "layout": "compare",
+   "story": 1,
+   "heading": "哪些科目受影响",
+   "cols": [
+    {
+     "title": "须重考",
+     "items": [
+      "数学 Paper 2",
+      "历史 Paper 1",
+      "生物 Paper 1 和 2",
+      "商业 Paper 2"
+     ]
+    },
+    {
+     "title": "改期考",
+     "items": [
+      "科学 Paper 1 和 2",
+      "物理 Paper 1",
+      "原定 12 月 3 日，改到明年 1 月"
+     ]
+    }
+   ],
+   "say": "受影响的科目分两种。数学、历史、生物和商业，已经考过的要重考。科学和物理原本十二月三号要考，现在改期。重考和改期的考试，都安排在明年一月十一号到二十一号，影响超过四十万名考生。"
+  },
+  {
+   "layout": "stat",
+   "story": 1,
+   "value": "1–7",
+   "unit": "年",
+   "label": "《官方机密法令》第 8(1) 条的刑罚",
+   "note": "三人申请保释被拒，案件将在 2027 年 1 月 27 日再提审。",
+   "say": "三人是根据官方机密法令被控，一旦罪成，可被判监一年到七年。法官拒绝了他们的保释申请，案件将在明年一月二十七号再提审。"
+  },
+  {
+   "layout": "list",
+   "story": 1,
+   "heading": "考生和家长要做什么",
+   "numbered": true,
+   "items": [
+    "向学校或考试局确认最新的重考时间表（1 月 11–21 日）",
+    "继续按原定时间表考完其他科目",
+    "不要转发任何来路不明的“考题”，以免触犯《官方机密法令》"
+   ],
+   "say": "如果家里有考生，请向学校或考试局确认最新的重考时间表，其他科目照原定时间继续考。另外，网上流传的所谓考题，千万不要转发，以免触犯官方机密法令。"
+  },
+  {
+   "layout": "photo",
+   "story": 2,
+   "photo": "Kuala Lumpur International Airport terminal",
+   "heading": "年底 KLIA 预计 550 万人次",
+   "sub": "12 月 3 日至 1 月 3 日 · 平均每天 18 万人",
+   "say": "第三件，今天刚公布的消息，年底要出国或回乡的朋友注意。马来西亚机场控股表示，从十二月三号到明年一月三号，KLIA 两个航站预计会有超过五百五十万人次，平均每天大约十八万人。"
+  },
+  {
+   "layout": "compare",
+   "story": 2,
+   "heading": "最挤的两天",
+   "cols": [
+    {
+     "title": "Terminal 1（KLIA）",
+     "items": [
+      "12 月 18 日最繁忙",
+      "约 64,000 名出发旅客",
+      "电子闸门 9 → 15 个，柜台 164 → 174 个",
+      "入境行李转盘因升级工程可能较慢"
+     ]
+    },
+    {
+     "title": "Terminal 2（klia2）",
+     "items": [
+      "12 月 19 日最繁忙",
+      "约 45,000 名出发旅客",
+      "两个航站都增加人手和航班显示屏"
+     ]
+    }
+   ],
+   "say": "最繁忙的是两天：Terminal 1 是十二月十八号，大约六万四千人出发；Terminal 2，也就是 klia2，是十二月十九号，大约四万五千人。Terminal 1 的电子闸门从九个增加到十五个，柜台也增加了。不过 Terminal 1 入境的行李转盘正在升级，高峰期等行李可能会比较久。"
+  },
+  {
+   "layout": "list",
+   "story": 2,
+   "heading": "出发前清单",
+   "items": [
+    "预留更多路上时间，往机场的路会比平时塞",
+    "考虑搭 KLIA Ekspres 或 KLIA Transit",
+    "自己开车：先预订长期停车场（LTCP）",
+    "先在网上办登机，用自助托运和自动通关",
+    "证件提早准备好，到了机场随时查看航班屏幕"
+   ],
+   "say": "出发前，记得预留多一点路上的时间，也可以考虑搭机场快铁。自己开车的话，长期停车场会很抢手，最好先预订。能在网上办登机的就先办好，善用自助托运和自动通关，证件也提早准备好。"
+  },
+  {
+   "layout": "photo",
+   "story": 3,
+   "photo": "Hospital Kuala Lumpur",
+   "heading": "首相：私人医院不能过度牟利",
+   "sub": "12 月 7 日 · 卫生部月会",
+   "say": "第四件，跟看病的费用有关。今天，十二月七号，首相安华在布城出席卫生部月会时表示，政府不能让私人医院靠过高的利润，把医药费推高。"
+  },
+  {
+   "layout": "compare",
+   "story": 3,
+   "heading": "首相说了什么",
+   "cols": [
+    {
+     "title": "政府的立场",
+     "items": [
+      "自由经济体系，允许私人医院经营",
+      "但不允许过度牟利推高医药费",
+      "公立与私人医疗可以多合作、分享专业"
+     ]
+    },
+    {
+     "title": "给卫生部的指示",
+     "items": [
+      "继续监督私人医院收费",
+      "找出公平的方法减轻病人负担",
+      "审查发现：多出来的利润多数流向经营公司，而不是医生"
+     ]
+    }
+   ],
+   "say": "他说，马来西亚是自由经济，允许私人医院经营，但政府不能接受过度牟利。他指示卫生部继续监督私人医院，找出公平的方法减轻病人的负担。首相也提到，一项审查发现，多出来的利润，大部分是流向经营医疗设施的公司，而不是医生。"
+  },
+  {
+   "layout": "stat",
+   "story": 3,
+   "value": "RM300",
+   "label": "卫生部执法人员的每月津贴",
+   "note": "同一天宣布：津贴增加 RM100，是自 2001 年推出以来第一次调整。",
+   "say": "同一场合，首相也宣布，卫生部执法人员的每月津贴调高到三百令吉，增加一百令吉，这是这项津贴从二零零一年推出以来第一次调整。至于私人医院收费会不会有具体的新措施，我们会继续跟进。"
+  },
+  {
+   "layout": "photo",
+   "story": 4,
+   "photo": "Putrajaya",
+   "heading": "新一代 MyKad：不用急着换",
+   "sub": "现有 MyKad 继续有效",
+   "say": "第五件，很多人在问的新一代 MyKad。JPN 从九月十七号开始分阶段发放新卡。最重要的一句先讲：现有的 MyKad 继续有效，可以照常用来办所有手续，包括使用 SARA。"
+  },
+  {
+   "layout": "compare",
+   "story": 4,
+   "heading": "新卡有什么不同",
+   "cols": [
+    {
+     "title": "现有 MyKad",
+     "items": [
+      "23 项防伪元素",
+      "附带 Touch 'n Go 功能",
+      "继续有效，可照常使用"
+     ]
+    },
+    {
+     "title": "新一代 MyKad",
+     "items": [
+      "53 项防伪元素",
+      "聚碳酸酯卡身，芯片支持 NFC",
+      "不再附带 Touch 'n Go",
+      "换卡费用维持不变"
+     ]
+    }
+   ],
+   "say": "新卡的防伪元素从二十三项增加到五十三项，卡身换成聚碳酸酯，芯片也支持 NFC。要特别注意的是，新卡不再附带 Touch and Go 功能，平时用 MyKad 付过路费的人要留意。换卡的费用则维持不变。"
+  },
+  {
+   "layout": "list",
+   "story": 4,
+   "heading": "你需要换吗？",
+   "numbered": true,
+   "items": [
+    "卡片完好、是一般 MyKad：不用急着换",
+    "持有旧式塑料身份证（KPP）、高质量身份证（KPT）或第一代 MyKad：须在 3 年内分阶段更换",
+    "要换的话：先通过 JPN 预约系统预约"
+   ],
+   "say": "那你需要换吗？如果你的 MyKad 卡片完好，就不用急着去排队。但如果你拿的是旧式的塑料身份证、高质量身份证，或者第一代 MyKad，就要在三年内分阶段换成新卡。要换的话，记得先用 JPN 的预约系统预约。"
+  },
+  {
+   "layout": "outro",
+   "heading": "下周见！",
+   "items": [
+    "截止日期、官方来源和完整整理：apakhabar.vercel.app",
+    "每则新闻的原文链接，都在影片说明栏",
+    "觉得有用就订阅，分享给家人"
+   ],
+   "say": "以上就是上周的五件事。所有截止日期、官方来源和完整整理，都在 apakhabar.vercel.app，每则新闻的原文链接也放在影片说明栏。觉得有用的话，订阅一下，分享给家人，我们下周见！"
+  }
+ ],
+ "short": [
+  {
+   "layout": "cover",
+   "say": "上周大马五件事，跟你有关，一分钟讲完！"
+  },
+  {
+   "layout": "stat",
+   "story": 0,
+   "value": "12/31",
+   "label": "SARA 余额最后一天",
+   "note": "用不完就作废，不能带到 2027 年",
+   "say": "第一，MyKad 里的 SARA 补助，十二月三十一号之后作废，快去用掉。"
+  },
+  {
+   "layout": "stat",
+   "story": 1,
+   "value": "40万+",
+   "unit": "考生",
+   "label": "SPM 泄题，须重考或改期",
+   "note": "重考：2027 年 1 月 11–21 日",
+   "say": "第二，SPM 泄题案三名教师被控，四十万考生明年一月要重考。"
+  },
+  {
+   "layout": "compare",
+   "story": 2,
+   "heading": "KLIA 最挤两天",
+   "cols": [
+    {
+     "title": "T1 · 12 月 18 日",
+     "items": [
+      "约 64,000 人出发"
+     ]
+    },
+    {
+     "title": "T2 · 12 月 19 日",
+     "items": [
+      "约 45,000 人出发"
+     ]
+    }
+   ],
+   "say": "第三，KLIA 最挤是十二月十八和十九号，这两天出发请提早出门。"
+  },
+  {
+   "layout": "stat",
+   "story": 3,
+   "value": "RM300",
+   "label": "卫生部执法人员津贴",
+   "note": "首相同日表示：不能让私人医院过度牟利",
+   "say": "第四，首相说不能让私人医院过度牟利，推高医药费。"
+  },
+  {
+   "layout": "list",
+   "story": 4,
+   "heading": "新 MyKad 要换吗？",
+   "items": [
+    "现有 MyKad 继续有效",
+    "新卡没有 Touch 'n Go",
+    "旧式身份证 3 年内要换"
+   ],
+   "say": "第五，新 MyKad 不用急着换，但新卡没有 Touch and Go 功能。"
+  },
+  {
+   "layout": "outro",
+   "heading": "完整解说看长版",
+   "items": [
+    "每件事的细节和你要做什么",
+    "连结在说明栏"
+   ],
+   "say": "每件事的细节，看我们的完整版，连结在说明栏！"
+  }
+ ]
+}

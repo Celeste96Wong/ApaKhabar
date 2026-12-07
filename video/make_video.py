@@ -358,10 +358,7 @@ def build(sc_all, fmt, offline):
         else:
             asyncio.run(tts_async(spoken, voice, rate, mp3))
         dur = duration(mp3) + 0.5
-        fr = int(dur * 30) + 1
-        z = 0.0006 if sc["layout"] == "photo" else 0.00018
-        vf = (f"scale={W * 2}:{H * 2},zoompan=z='min(zoom+{z},1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-              f":d={fr}:s={W}x{H}:fps=30,fade=t=in:st=0:d=0.25,fade=t=out:st={dur - 0.3:.2f}:d=0.3,format=yuv420p")
+        vf = f"fps=30,fade=t=in:st=0:d=0.25,fade=t=out:st={dur - 0.3:.2f}:d=0.3,format=yuv420p"
         run("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png, "-i", mp3, "-filter_complex",
             f"[0:v]{vf}[v];[1:a]apad=pad_dur=0.5[a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
             "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-t", f"{dur:.2f}", mp4)
