@@ -1,41 +1,171 @@
-"""抓取马来西亚每日重大新闻（Google 新闻“头条”已按重要性排序），写入 data/headlines.json。
-每次覆盖，只保留过去一天（26 小时，留一点缓冲），中英文各取前 15 条。"""
-import json, sys
+"""每天早上 7 点：收集过去一天的马来西亚重大新闻，附媒体自己写的简介，存入当周档案。
+
+- 重大新闻的挑选：Google 新闻头条（已按重要性排序）+ 各大马媒体 RSS 的最新文章
+- 简介：优先用媒体 RSS 里的 description；没有的话，抓原文网页的 og:description
+- 存档：data/news/YYYY-Www.json（周一到周日，马来西亚时间），data/news/index.json 列出所有周
+"""
+import json, re, sys, html, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+
 sys.path.insert(0, str(Path(__file__).parent))
-from fetch_sources import fetch, parse_rss, norm_title
+from fetch_sources import fetch, norm_title
 
 ROOT = Path(__file__).resolve().parent.parent
-FEEDS = [
-    ("zh", "https://news.google.com/rss/search?q=%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A+when:1d&hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
-    ("en", "https://news.google.com/rss?hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
-    ("en", "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"),
+NEWS = ROOT / "data" / "news"
+MYT = timezone(timedelta(hours=8))
+WINDOW_HOURS = 26
+PER_DAY = 30
+
+# 直连媒体 RSS：带简介，也提供中文新闻。抓不到的会自动跳过。
+OUTLET_FEEDS = [
+    ("zh", "星洲日报", "https://www.sinchew.com.my/feed/"),
+    ("zh", "中国报", "https://www.chinapress.com.my/feed/"),
+    ("zh", "东方日报", "https://www.orientaldaily.com.my/feed"),
+    ("en", "Free Malaysia Today", "https://www.freemalaysiatoday.com/feed/"),
+    ("en", "Malay Mail", "https://www.malaymail.com/feed/rss/malaysia"),
+    ("en", "The Star", "https://www.thestar.com.my/rss/News/Nation"),
+    ("en", "Malaysiakini", "https://www.malaysiakini.com/rss/en/news.rss"),
 ]
-MY_OUTLETS = ["nst online", "new straits times", "the star", "malaysiakini", "malay mail", "bernama", "free malaysia today", "the edge",
-    "the sun", "vibes", "sinar", "harian metro", "berita harian", "utusan", "kosmo", "astro awani", "awani", "says.com",
-    "lowyat", "soyacincau", "daily express", "borneo post", "dayak daily", "businesstoday", "focus malaysia",
-    "星洲", "东方", "東方", "南洋", "光华", "光明", "中国报", "当今大马", "sin chew", "oriental daily", "china press", "kwongwah"]
-def is_my(src): return any(k in src.lower() for k in MY_OUTLETS)
-cutoff = datetime.now(timezone.utc) - timedelta(hours=26)
-out, seen = [], set()
-for lang, url in FEEDS:
+# Google 新闻头条：决定“哪些算重大”
+TOP_FEEDS = ["https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"]
+
+MY_OUTLETS = ["nst online", "new straits times", "the star", "malaysiakini", "malay mail", "bernama",
+    "free malaysia today", "the edge", "the sun", "vibes", "sinar", "harian metro", "berita harian", "utusan",
+    "kosmo", "astro awani", "says.com", "lowyat", "soyacincau", "daily express", "borneo post", "dayak daily",
+    "businesstoday", "focus malaysia", "星洲", "东方", "東方", "南洋", "光华", "光明", "中国报", "当今大马",
+    "sin chew", "oriental daily", "china press"]
+
+TOPICS = [
+    ("经济与钱包", r"ringgit|\brm\s?\d|price|harga|\btax|cukai|\bepf\b|kwsp|subsid|\bsara\b|\bstr\b|budget|bajet|econom|ekonomi|\bbank|bursa|stock|petrol|ron95|toll|\btol\b|salary|gaji|wage|inflation|令吉|经济|税|补贴|油价|公积金|股|工资|物价"),
+    ("政治", r"parliament|dewan|minister|menteri|\bpm\b|anwar|election|\bpru\b|umno|pkr|\bdap\b|\bpas\b|bersatu|cabinet|govt|government|politic|国会|部长|首相|选举|政府|政党|朝野"),
+    ("社会与治安", r"police|polis|court|mahkamah|charged|arrest|dead|death|killed|crash|accident|fire|flood|banjir|\bmacc\b|sprm|refugee|scam|murder|drown|警|法庭|车祸|水灾|诈骗|死|捕|火灾|命案"),
+    ("教育", r"school|sekolah|\bspm\b|stpm|student|pelajar|universit|teacher|guru|exam|学校|学生|教育|老师|考试|大学"),
+    ("健康", r"health|hospital|kesihatan|hiv|dengue|denggi|covid|vaccine|doctor|patient|卫生|医院|骨痛热症|疫苗|病"),
+    ("体育", r"badminton|football|bola|harimau|sukan|olymp|sea games|\bfam\b|champion|tournament|羽球|足球|体育|运动员|冠军"),
+    ("国际", r"\bus\b|china|singapore|indonesia|thailand|asean|trump|israel|gaza|ukraine|japan|中国|美国|新加坡|印尼|泰国|东盟|国际"),
+]
+
+
+def topic_of(text):
+    for name, pat in TOPICS:
+        if re.search(pat, text, re.I):
+            return name
+    return "其他"
+
+
+def clean(s, limit=220):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"The post .* appeared first on .*$", "", s).strip()
+    return (s[:limit].rsplit(" ", 1)[0] + "…") if len(s) > limit else s
+
+
+def parse(raw):
+    root = ET.fromstring(raw)
+    for it in root.iter("item"):
+        title = html.unescape((it.findtext("title") or "").strip())
+        link = (it.findtext("link") or "").strip()
+        desc = it.findtext("description") or ""
+        pub = it.findtext("pubDate")
+        try:
+            dt = parsedate_to_datetime(pub).astimezone(timezone.utc)
+        except Exception:
+            dt = datetime.now(timezone.utc)
+        if title and link:
+            yield title, link, desc, dt
+
+
+def og_description(url):
     try:
-        items = parse_rss(fetch(url), "")
-    except Exception as e:
-        print(f"[跳过] {url}: {e}", file=sys.stderr); continue
-    n = 0
-    for i in items:
-        if datetime.fromisoformat(i["published"]) < cutoff: continue
-        t = i["title"]; src = ""
-        if " - " in t: t, src = t.rsplit(" - ", 1)
-        if not is_my(src): continue
-        if lang == "zh" and not any("\u4e00" <= c <= "\u9fff" for c in t): continue
-        k = norm_title(t)
-        if k in seen: continue
-        seen.add(k); n += 1
-        out.append({"title": t, "source": src, "link": i["link"], "published": i["published"], "lang": lang})
-        if n >= 20: break
-if out:
-    (ROOT / "data/headlines.json").write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": out}, ensure_ascii=False, indent=1), encoding="utf-8")
-print(f"头条 {len(out)} 条")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            page = r.read(300_000).decode("utf-8", "ignore")
+        m = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:description|description)["\'][^>]+content=["\']([^"\']+)', page, re.I) \
+            or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:description|description)', page, re.I)
+        return clean(m.group(1)) if m else ""
+    except Exception:
+        return ""
+
+
+def week_key(dt):
+    y, w, _ = dt.astimezone(MYT).isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def week_range(key):
+    y, w = int(key[:4]), int(key[-2:])
+    mon = datetime.fromisocalendar(y, w, 1).date()
+    return mon.isoformat(), (mon + timedelta(days=6)).isoformat()
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=WINDOW_HOURS)
+    has_zh = lambda t: any("一" <= c <= "鿿" for c in t)
+
+    # 1) 直连媒体：拿标题 + 简介
+    outlet = []
+    for lang, name, url in OUTLET_FEEDS:
+        try:
+            got = [x for x in parse(fetch(url)) if x[3] >= cutoff][:8]
+        except Exception as e:
+            print(f"[跳过] {name}: {e}", file=sys.stderr)
+            continue
+        print(f"{name}: {len(got)} 条")
+        for t, l, d, dt in got:
+            outlet.append({"title": t, "source": name, "link": l, "published": dt.isoformat(timespec="seconds"),
+                           "summary": clean(d), "lang": "zh" if has_zh(t) else "en"})
+    by_key = {norm_title(o["title"]): o for o in outlet}
+
+    # 2) Google 头条：决定重大新闻；能对上直连媒体的就用它的简介和原文链接
+    picked = []
+    for url in TOP_FEEDS:
+        try:
+            for t, l, d, dt in parse(fetch(url)):
+                if dt < cutoff:
+                    continue
+                src = ""
+                if " - " in t:
+                    t, src = t.rsplit(" - ", 1)
+                if not any(k in src.lower() for k in MY_OUTLETS):
+                    continue
+                o = by_key.pop(norm_title(t), None)
+                picked.append(o or {"title": t, "source": src, "link": l, "published": dt.isoformat(timespec="seconds"),
+                                    "summary": "", "lang": "zh" if has_zh(t) else "en"})
+        except Exception as e:
+            print(f"[跳过] Google 头条: {e}", file=sys.stderr)
+    # 3) 再补上直连媒体各自的头几条（中文新闻主要来自这里）
+    picked += list(by_key.values())
+
+    # 4) 合并进当周档案
+    NEWS.mkdir(parents=True, exist_ok=True)
+    added = 0
+    for item in picked[:PER_DAY]:
+        if not item["summary"] and "news.google.com" not in item["link"]:
+            item["summary"] = og_description(item["link"])
+        item["topic"] = topic_of(item["title"] + " " + item["summary"])
+        key = week_key(datetime.fromisoformat(item["published"]))
+        f = NEWS / f"{key}.json"
+        start, end = week_range(key)
+        data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"week": key, "start": start, "end": end, "items": []}
+        if any(norm_title(x["title"]) == norm_title(item["title"]) for x in data["items"]):
+            continue
+        data["items"].append(item)
+        data["items"].sort(key=lambda x: x["published"], reverse=True)
+        data["updated"] = now.isoformat(timespec="seconds")
+        f.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        added += 1
+
+    weeks = sorted([p.stem for p in NEWS.glob("20*-W*.json")], reverse=True)
+    index = [{"week": w, "start": week_range(w)[0], "end": week_range(w)[1],
+              "count": len(json.loads((NEWS / f"{w}.json").read_text(encoding="utf-8"))["items"])} for w in weeks]
+    (NEWS / "index.json").write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), "weeks": index},
+                                               ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"新增 {added} 条，共 {len(weeks)} 周档案")
+
+
+if __name__ == "__main__":
+    main()

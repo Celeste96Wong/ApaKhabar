@@ -1,65 +1,84 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ApaKhabar Lah · 大马人该知道的事</title>
+<meta name="description" content="一周大马要闻，以及政策对你的影响与行动指引。">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta name="description" content="马来西亚政策与时事：发生了什么、影响谁、你要做什么、截止日期。">
+<script>try{const t=localStorage.getItem("ak-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--bg:#FBF3DC;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e2db;--accent:#2E7D4F;--warn:#b3261e;--soft:#e6f2ea}
-@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--ink:#ecebe6;--mute:#a09f99;--line:#33332f;--accent:#7fc79b;--warn:#f2938c;--soft:#1d2b22}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-header{max-width:860px;margin:auto;padding:32px 20px 8px}h1{margin:0;font-size:26px}.brand{display:flex;align-items:center;gap:14px}.brand h1{color:#8B2E1F}.tag-line{color:#6B4A2B;font-size:14px}@media(prefers-color-scheme:dark){.brand h1{color:#e8907f}.tag-line{color:#c9a27e}}
-header p{margin:4px 0 0;color:var(--mute)}
-main{max-width:860px;margin:auto;padding:0 20px 60px}
-.tabs,.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+:root,[data-theme="dark"]{--bg:#121011;--card:#1d191b;--line:#3a2e33;--ink:#E8B4BC;--head:#F4A7B9;--accent:#FF8FA3;--deep:#E75480;--mute:#a88a90;--soft:#2c1f24;--on:#121011}
+[data-theme="light"]{--bg:#ffffff;--card:#fff7f9;--line:#f1d3da;--ink:#3b2a2f;--head:#E75480;--accent:#d9456c;--deep:#E75480;--mute:#8a6f76;--soft:#fde8ee;--on:#ffffff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .2s}
+header,main,footer{max-width:860px;margin:auto;padding:0 20px}
+header{padding-top:28px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:68px;height:68px}
+h1{margin:0;font-size:26px;color:var(--head)}.tl{font-size:13px;color:var(--mute)}#sub{margin:6px 0 0;color:var(--mute);font-size:14px}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
 button.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:14px}
-button.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-input#q{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+button.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+input#q,select{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+input#q{width:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0}
+.dl{display:inline-block;background:var(--deep);color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:14px}
+.day{margin:26px 0 4px;font-size:15px;color:var(--head);border-bottom:1px solid var(--line);padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}
 .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute)}
-.tag{background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:6px}
-.due{color:var(--warn);font-weight:600}
-.card h2{font-size:18px;margin:8px 0}
-.sec{margin:10px 0 0}.sec b{display:block;font-size:13px;color:var(--mute);letter-spacing:.04em}
+.tag{background:var(--soft);color:var(--deep);padding:1px 8px;border-radius:6px}
+.due{color:var(--deep);font-weight:600}
+.card h2{font-size:18px;margin:8px 0;color:var(--head);line-height:1.5}
+.sec{margin:10px 0 0}.sec b{display:block;font-size:13px;color:var(--mute);letter-spacing:.04em;font-weight:500}
 ol{margin:4px 0 0;padding-left:20px}
 .src a{color:var(--accent);font-size:14px;margin-right:12px}
-.news{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin:14px 0}.news h3{margin:12px 0 4px;font-size:16px}.news li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none}.news li:last-child{border:0}.news ul{padding:0;margin:0}.news a{color:var(--ink);text-decoration:none}.news a:hover{color:var(--accent)}.news small{color:var(--mute);margin-left:6px}.h2t{font-size:15px;color:var(--mute);margin:22px 0 0}
 .empty{color:var(--mute);text-align:center;padding:40px}
-footer{max-width:860px;margin:auto;padding:20px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
-td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}td a{color:var(--accent)}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding:20px 20px 70px;margin-top:30px}
+#ver{position:fixed;right:14px;bottom:12px;font-size:12px;background:var(--card);border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:4px 12px;cursor:pointer}
+#log{position:fixed;right:14px;bottom:46px;width:min(340px,90vw);max-height:60vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;display:none}
+#log.open{display:block}#log h4{margin:10px 0 2px;color:var(--head)}#log ul{margin:0;padding-left:18px}#log a{color:var(--accent)}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><img src="logo.svg" alt="ApaKhabar Lah logo" width="64" height="64"><div><h1>ApaKhabar Lah</h1><div class="tag-line">kopi · teh · cerita semasa</div></div></div>
-  <p id="sub"></p>
+  <div>
+    <div class="brand"><img src="logo.svg" alt="ApaKhabar Lah logo"><div><h1>ApaKhabar Lah</h1><div class="tl">kopi · teh · cerita semasa</div></div></div>
+    <p id="sub"></p>
+  </div>
+  <button class="theme" id="theme"></button>
 </header>
 <main>
-  <div class="tabs">
-    <button class="chip on" data-view="news">今日要闻</button>
+  <div class="row">
+    <button class="chip on" data-view="news">过去一周</button>
     <button class="chip" data-view="feed">影响与行动指引</button>
     <button class="chip" data-view="deadlines">截止日期</button>
   </div>
   <input id="q" placeholder="搜索新闻或指引：STR、报税、EPF、护照…">
-  <div class="filters" id="cats"></div>
+  <div class="row" id="cats"></div>
   <div id="out"></div>
 </main>
-<footer>
-  所有内容附官方来源链接，请以官方公告为准。本站不代表任何政党或机构，只整理与公民切身相关的信息。
-</footer>
+<footer>新闻摘要为各媒体原文简介，点“阅读原文”看完整报道。行动指引均附官方来源，请以官方公告为准。本站不代表任何政党或机构。</footer>
+<button id="ver">版本</button>
+<div id="log"></div>
 <script>
 const CATS=["全部","钱包与补助","税务与公积金","证件与交通","工作与权益","生活与公共服务","重要日期"];
-let items=[],heads={items:[]},view="news",cat="全部",topic="全部",q="";
+const WD="日一二三四五六";
+let items=[],weeks=[],week=null,news={items:[]},view="news",cat="全部",topic="全部",q="";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const today=()=>new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kuala_Lumpur"})).setHours(0,0,0,0);
 const daysLeft=d=>Math.round((new Date(d+"T00:00:00")-today())/864e5);
-function dueText(d){if(!d)return"";const n=daysLeft(d);return n<0?`已截止（${d}）`:n===0?"今天截止":`还剩 ${n} 天（${d}）`}
-function match(it){if(cat!=="全部"&&it.category!==cat)return false;if(!q)return true;
-  return JSON.stringify([it.title,it.what,it.impact,it.who,it.actions]).toLowerCase().includes(q)}
+const myt=t=>new Date(new Date(t).toLocaleString("en-US",{timeZone:"Asia/Kuala_Lumpur"}));
+const hm=t=>{const d=myt(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+function dueText(d){const n=daysLeft(d);return n<0?`已截止（${d}）`:n===0?"今天截止":`还剩 ${n} 天（${d}）`}
+
+function theme(set){const r=document.documentElement;if(set){r.dataset.theme=set;try{localStorage.setItem("ak-theme",set)}catch(e){}}
+  $("#theme").textContent=r.dataset.theme==="dark"?"☀ 白底":"☾ 黑底"}
+$("#theme").onclick=()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark");theme();
+
 function card(it){return `<article class="card" id="${esc(it.id)}">
   <div class="meta"><span class="tag">${esc(it.category)}</span>${(it.who||[]).map(w=>`<span>#${esc(w)}</span>`).join("")}
   ${it.deadline?`<span class="due">⏰ ${esc(dueText(it.deadline))}</span>`:""}${it.effective?`<span>生效：${esc(it.effective)}</span>`:""}</div>
@@ -69,44 +88,59 @@ function card(it){return `<article class="card" id="${esc(it.id)}">
   <div class="sec"><b>你要做什么</b><ol>${(it.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ol></div>
   <div class="sec src"><b>来源 · 更新于 ${esc(it.updated)}</b>${(it.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`).join("")}</div>
 </article>`}
-function ago(t){const m=Math.round((Date.now()-new Date(t))/6e4);return m<60?`${m} 分钟前`:m<1440?`${Math.round(m/60)} 小时前`:`${Math.round(m/1440)} 天前`}
-const TOPICS={"政治":/parliament|dewan|minister|menteri|pm |anwar|election|pru|umno|pkr|dap|pas |bersatu|cabinet|govt|government|国会|部长|首相|选举|政府/i,
- "经济与钱包":/ringgit|rm\d|price|harga|tax|cukai|epf|kwsp|subsid|sara|str |budget|bajet|economy|ekonomi|bank|stock|bursa|petrol|ron95|toll|tol |salary|gaji|令吉|经济|税|补贴|油价|公积金/i,
- "社会与治安":/police|polis|court|mahkamah|charged|arrest|dead|death|crash|accident|fire|flood|banjir|macc|sprm|refugee|scam|警|法庭|车祸|水灾|诈骗|死/i,
- "教育":/school|sekolah|spm|stpm|student|pelajar|universit|teacher|guru|学校|学生|教育|老师/i,
- "体育":/badminton|football|bola|harimau|sukan|olymp|sea games|match|champion|title|羽球|足球|体育/i};
-function topicOf(h){for(const[k,r]of Object.entries(TOPICS))if(r.test(h.title))return k;return "其他"}
 function ncard(h){return `<article class="card">
-  <div class="meta"><span class="tag">${esc(h.topic)}</span><span>${esc(h.source)}</span><span>· ${ago(h.published)}</span></div>
+  <div class="meta"><span class="tag">${esc(h.topic||"其他")}</span><span>${esc(h.source)}</span><span>· ${hm(h.published)}</span></div>
   <h2>${esc(h.title)}</h2>
+  ${h.summary?`<div class="sec"><b>摘要</b>${esc(h.summary)}</div>`:""}
   <div class="sec src"><a href="${esc(h.link)}" target="_blank" rel="noopener">阅读原文 ↗</a></div>
 </article>`}
-function newsView(){const L=heads.items.map(h=>({...h,topic:topicOf(h)}));
-  const T=["全部",...Object.keys(TOPICS),"其他"].filter(t=>t==="全部"||L.some(h=>h.topic===t));
-  $("#cats").innerHTML=T.map(t=>`<button class="chip ${t===topic?"on":""}" data-topic="${t}">${t}${t==="全部"?"":" "+L.filter(h=>h.topic===t).length}</button>`).join("");
-  const F=L.filter(h=>(topic==="全部"||h.topic===topic)&&(!q||h.title.toLowerCase().includes(q)));
-  const up=heads.updated?new Date(heads.updated).toLocaleString("zh-CN",{timeZone:"Asia/Kuala_Lumpur",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
-  return `<div class="h2t">${up?`更新于 ${up} · `:""}每天早上 7 点更新，共 ${L.length} 条</div>`+(F.length?F.map(ncard).join(""):`<p class="empty">没有符合的新闻</p>`)}
+
+function newsView(){
+  const L=news.items||[];
+  const T=["全部",...new Set(L.map(h=>h.topic||"其他"))];
+  $("#cats").innerHTML=T.map(t=>`<button class="chip ${t===topic?"on":""}" data-topic="${esc(t)}">${esc(t)}${t==="全部"?"":" "+L.filter(h=>(h.topic||"其他")===t).length}</button>`).join("");
+  const F=L.filter(h=>(topic==="全部"||(h.topic||"其他")===topic)&&(!q||(h.title+" "+(h.summary||"")).toLowerCase().includes(q)));
+  const sel=weeks.length?`<select id="wk">${weeks.map(w=>`<option value="${w.week}" ${w.week===week?"selected":""}>${w.start} 至 ${w.end}（${w.count} 条）</option>`).join("")}</select>`:"";
+  const xl=week?`<a class="dl" href="exports/ApaKhabar-${week}.xlsx" download>⬇ 下载本周 Excel（A4）</a>`:"";
+  let html=`<div class="bar">${sel}${xl}</div>`;
+  if(!F.length)return html+`<p class="empty">${L.length?"没有符合的新闻":"本周新闻会在每天早上 7 点自动更新"}</p>`;
+  let day="";
+  for(const h of [...F].sort((a,b)=>b.published.localeCompare(a.published))){
+    const d=myt(h.published),k=d.toDateString();
+    if(k!==day){day=k;const diff=Math.round((today()-new Date(d).setHours(0,0,0,0))/864e5);
+      html+=`<div class="day">${diff===0?"今天 · ":diff===1?"昨天 · ":""}${d.getMonth()+1} 月 ${d.getDate()} 日（星期${WD[d.getDay()]}）</div>`}
+    html+=ncard(h)}
+  return html}
+
 function render(){
-  $("#sub").textContent=view==="news"?"每天早上 7 点，整理过去一天马来西亚的重大新闻":"每条只讲四件事：发生了什么 · 影响谁 · 你要做什么 · 截止日期";
-  if(view==="news"){$("#out").innerHTML=newsView();return}
+  $("#sub").textContent=view==="news"?"一周大马要闻，每天早上 7 点更新，周一到周日为一周":"每条只讲四件事：发生了什么 · 影响谁 · 你要做什么 · 截止日期";
+  if(view==="news"){$("#out").innerHTML=newsView();const w=$("#wk");if(w)w.onchange=e=>loadWeek(e.target.value);return}
   $("#cats").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
-  const list=items.filter(match);
+  const list=items.filter(it=>(cat==="全部"||it.category===cat)&&(!q||JSON.stringify([it.title,it.what,it.impact,it.who,it.actions]).toLowerCase().includes(q)));
   if(view==="feed"){
     const s=[...list].sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
-    $("#out").innerHTML=(s.length?s.map(card).join(""):`<p class="empty">没有符合的内容</p>`);
+    $("#out").innerHTML=s.length?s.map(card).join(""):`<p class="empty">没有符合的内容</p>`;
   }else{
     const d=list.filter(i=>i.deadline&&daysLeft(i.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline));
-    $("#out").innerHTML=d.length?`<table><tr><th>截止</th><th>事项</th><th>剩余</th></tr>${d.map(i=>`<tr><td>${esc(i.deadline)}</td><td><a href="#${esc(i.id)}" data-jump="${esc(i.id)}">${esc(i.title)}</a></td><td class="due">${daysLeft(i.deadline)} 天</td></tr>`).join("")}</table>`:`<p class="empty">目前没有即将到期的事项</p>`;
+    $("#out").innerHTML=d.length?`<table><tr><th>截止</th><th>事项</th><th>剩余</th></tr>${d.map(i=>`<tr><td>${esc(i.deadline)}</td><td><a href="#${esc(i.id)}" data-jump="1">${esc(i.title)}</a></td><td class="due">${daysLeft(i.deadline)} 天</td></tr>`).join("")}</table>`:`<p class="empty">目前没有即将到期的事项</p>`;
   }
 }
+function setView(v){view=v;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));render()}
 document.addEventListener("click",e=>{const t=e.target;
-  if(t.dataset.view){view=t.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b===t));render()}
+  if(t.dataset.view)setView(t.dataset.view);
   if(t.dataset.cat){cat=t.dataset.cat;render()}
   if(t.dataset.topic){topic=t.dataset.topic;render()}
-  if(t.dataset.jump){view="feed";document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view==="feed"));render()}});
+  if(t.dataset.jump)setView("feed");
+  if(t.id==="ver")$("#log").classList.toggle("open");
+  else if(!t.closest("#log"))$("#log").classList.remove("open")});
 $("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
-Promise.all([fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()),fetch("data/headlines.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]}))]).then(([d,h])=>{items=d;heads=h;render()}).catch(()=>{$("#out").innerHTML=`<p class="empty">内容加载失败</p>`});
+
+function loadWeek(w){week=w;topic="全部";return J(`data/news/${w}.json`).then(d=>{news=d;render()}).catch(()=>{news={items:[]};render()})}
+J("data/versions.json").then(v=>{$("#ver").textContent=`${v[0].version} · ${v[0].date}`;
+  $("#log").innerHTML=`<b>版本记录</b>`+v.map(x=>`<h4>${esc(x.version)} · ${esc(x.date)}</h4><ul>${x.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`).join("")+
+  `<p><a href="https://github.com/Celeste96Wong/ApaKhabar/commits/main" target="_blank" rel="noopener">在 GitHub 查看所有改动 ↗</a></p>`}).catch(()=>{});
+Promise.all([J("data/items.json").catch(()=>[]),J("data/news/index.json").catch(()=>({weeks:[]}))]).then(([d,ix])=>{
+  items=d;weeks=ix.weeks||[];if(weeks.length)return loadWeek(weeks[0].week);render()});
 </script>
 </body>
 </html>
