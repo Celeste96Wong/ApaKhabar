@@ -8,9 +8,15 @@ from fetch_sources import fetch, parse_rss, norm_title
 
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS = [
-    ("zh", "https://news.google.com/rss?hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
+    ("zh", "https://news.google.com/rss/search?q=%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A+when:1d&hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
+    ("en", "https://news.google.com/rss?hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
     ("en", "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"),
 ]
+MY_OUTLETS = ["nst", "star", "malaysiakini", "malay mail", "bernama", "free malaysia today", "fmt", "the edge",
+    "the sun", "vibes", "sinar", "harian metro", "berita harian", "utusan", "kosmo", "astro awani", "awani", "says",
+    "lowyat", "soyacincau", "daily express", "borneo post", "dayak daily", "businesstoday", "focus malaysia",
+    "星洲", "东方", "東方", "南洋", "光华", "光明", "中国报", "当今大马", "sin chew", "oriental daily", "china press", "kwongwah"]
+def is_my(src): return any(k in src.lower() for k in MY_OUTLETS)
 cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
 out, seen = [], set()
 for lang, url in FEEDS:
@@ -23,6 +29,8 @@ for lang, url in FEEDS:
         if datetime.fromisoformat(i["published"]) < cutoff: continue
         t = i["title"]; src = ""
         if " - " in t: t, src = t.rsplit(" - ", 1)
+        if not is_my(src): continue
+        if lang == "zh" and not any("\u4e00" <= c <= "\u9fff" for c in t): continue
         k = norm_title(t)
         if k in seen: continue
         seen.add(k); n += 1
