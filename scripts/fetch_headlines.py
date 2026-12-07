@@ -9,7 +9,6 @@ from fetch_sources import fetch, parse_rss, norm_title
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS = [
     ("zh", "https://news.google.com/rss?hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
-    ("en", "https://news.google.com/rss/topics/CAAqIQgKIhtDQkFTRGdvSUwyMHZNRE5xWjNJU0FtVnVLQUFQAQ?hl=en-MY&gl=MY&ceid=MY:en"),
     ("en", "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"),
 ]
 cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
