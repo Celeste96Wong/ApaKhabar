@@ -1,15 +1,35 @@
 [
   {
-    "id": "example-income-tax-filing",
-    "title": "【示例】个人所得税申报（BE 表格）每年都有截止日期",
-    "category": "税务与公积金",
-    "what": "没有经营生意的受薪人士每年要通过 LHDN 的 MyTax / e-Filing 申报上一年的收入。这是一条示例内容，用来展示格式，正式上线前请替换。",
-    "impact": "所有达到报税门槛的受薪人士。逾期申报可能被罚款。",
-    "who": ["受薪人士"],
-    "actions": ["登录 MyTax（mytax.hasil.gov.my）", "准备 EA 表格和可扣税收据", "在截止日期前提交并保存确认单"],
-    "deadline": null,
+    "id": "sara-2026-expire-dec-31",
+    "title": "SARA 补助余额 12 月 31 日到期，用不完就作废",
+    "category": "钱包与补助",
+    "what": "2026 年的 SARA 补助（包括每月 SARA 和每人 RM100 的 SARA Untuk Semua）都存在 MyKad 里，只能用到 2026 年 12 月 31 日。政府已提醒，余额不能带到 2027 年，没用完的会转去资助其他弱势群体项目。",
+    "impact": "所有 18 岁以上、领了 RM100 SARA Untuk Semua 的大马公民，以及每月领 SARA 的 STR 受惠者。全国仍有不到 5% 的额度没用。",
+    "who": ["18岁以上公民", "STR受惠者"],
+    "actions": ["带 MyKad 到有 SARA（Rakan Niaga SARA）标志的超市、杂货店，在收银台出示 MyKad 即可扣款", "不确定还有多少余额，可以在店里付款时请收银员帮你查", "家里长辈如果还没用，提醒他们在 12 月 31 日前用掉"],
+    "deadline": "2026-12-31",
     "effective": null,
-    "sources": [{"name": "LHDN 官网", "url": "https://www.hasil.gov.my"}],
+    "sources": [
+      {"name": "Bernama（马来文）：副部长 Liew 吁请在 12 月 31 日前用完", "url": "https://www.bernama.com/bm/am/news.php?id=2635503"},
+      {"name": "财政部 MOF：SARA Untuk Semua 有效期 2 月 9 日至 12 月 31 日", "url": "https://mof.gov.my/portal/en/news/press-citations/nearly-rm200-mln-disbursed-as-two-million-citizens-redeem-sara-aid-amir-hamzah"}
+    ],
+    "updated": "2026-12-07"
+  },
+  {
+    "id": "new-gen-mykad-no-rush",
+    "title": "新一代 MyKad 已在发放，大多数人不需要急着换",
+    "category": "证件与交通",
+    "what": "JPN 从 2026 年 9 月 17 日起分阶段发放新一代 MyKad：53 项防伪元素、聚碳酸酯卡身、支持 NFC 的芯片，但不再附带 Touch 'n Go 功能。现有的 MyKad 仍然有效，可用于所有官方用途，包括领取 SARA。",
+    "impact": "一般 MyKad 持有人不需要马上换。持有旧式塑料身份证（KPP）、高质量身份证（KPT）或第一代 MyKad 的人，需要在三年内分阶段换成新卡。换卡费用和以前一样。",
+    "who": ["MyKad持有人", "旧式身份证持有人"],
+    "actions": ["先看看自己的卡：如果是 KPP、KPT 或第一代 MyKad，就计划在三年内去换", "卡片完好的话可以不换，不用赶去 JPN 排队", "要换卡的话，先通过 JPN 预约系统预约再去柜台"],
+    "deadline": null,
+    "effective": "2026-09-17",
+    "sources": [
+      {"name": "JPN 官网（MyKad 常见问题）", "url": "https://www.jpn.gov.my"},
+      {"name": "Bernama：新一代 MyKad 不再附带 Touch 'n Go", "url": "https://bernama.com/en/region/news.php?id=2608589"},
+      {"name": "Bernama：旧式身份证须在三年内分阶段更换", "url": "https://bernama.com/en/news.php?id=2563437"}
+    ],
     "updated": "2026-12-07"
   }
 ]
