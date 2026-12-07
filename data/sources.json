@@ -1,0 +1,7 @@
+[
+  {"name": "Google 新闻 · 大马政策（中文）", "url": "https://news.google.com/rss/search?q=%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A+%E6%94%BF%E5%BA%9C+%E6%94%BF%E7%AD%96&hl=zh-CN&gl=MY&ceid=MY:zh-Hans"},
+  {"name": "Google 新闻 · 补助/援助", "url": "https://news.google.com/rss/search?q=Malaysia+STR+OR+SARA+OR+bantuan+OR+subsidi&hl=en-MY&gl=MY&ceid=MY:en"},
+  {"name": "Google 新闻 · 税务/EPF", "url": "https://news.google.com/rss/search?q=Malaysia+LHDN+OR+KWSP+OR+EPF+OR+SST&hl=en-MY&gl=MY&ceid=MY:en"},
+  {"name": "Google 新闻 · 证件/交通", "url": "https://news.google.com/rss/search?q=Malaysia+JPN+OR+JPJ+OR+MyKad+OR+passport+OR+imigresen&hl=en-MY&gl=MY&ceid=MY:en"},
+  {"name": "The Star · Nation", "url": "https://www.thestar.com.my/rss/News/Nation"}
+]

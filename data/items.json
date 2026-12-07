@@ -1,0 +1,15 @@
+[
+  {
+    "id": "example-income-tax-filing",
+    "title": "【示例】个人所得税申报（BE 表格）每年都有截止日期",
+    "category": "税务与公积金",
+    "what": "没有经营生意的受薪人士每年要通过 LHDN 的 MyTax / e-Filing 申报上一年的收入。这是一条示例内容，用来展示格式，正式上线前请替换。",
+    "impact": "所有达到报税门槛的受薪人士。逾期申报可能被罚款。",
+    "who": ["受薪人士"],
+    "actions": ["登录 MyTax（mytax.hasil.gov.my）", "准备 EA 表格和可扣税收据", "在截止日期前提交并保存确认单"],
+    "deadline": null,
+    "effective": null,
+    "sources": [{"name": "LHDN 官网", "url": "https://www.hasil.gov.my"}],
+    "updated": "2026-12-07"
+  }
+]

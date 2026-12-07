@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大马人该知道 · 影响与行动指引</title>
+<meta name="description" content="马来西亚政策与时事：发生了什么、影响谁、你要做什么、截止日期。">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e2db;--accent:#0b5cad;--warn:#b3261e;--soft:#eef4fb}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1f1d;--ink:#ecebe6;--mute:#a09f99;--line:#33332f;--accent:#7cb4f0;--warn:#f2938c;--soft:#1c2733}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{max-width:860px;margin:auto;padding:32px 20px 8px}h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:var(--mute)}
+main{max-width:860px;margin:auto;padding:0 20px 60px}
+.tabs,.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+button.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font-size:14px}
+button.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+input#q{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute)}
+.tag{background:var(--soft);color:var(--accent);padding:1px 8px;border-radius:6px}
+.due{color:var(--warn);font-weight:600}
+.card h2{font-size:18px;margin:8px 0}
+.sec{margin:10px 0 0}.sec b{display:block;font-size:13px;color:var(--mute);letter-spacing:.04em}
+ol{margin:4px 0 0;padding-left:20px}
+.src a{color:var(--accent);font-size:14px;margin-right:12px}
+.empty{color:var(--mute);text-align:center;padding:40px}
+footer{max-width:860px;margin:auto;padding:20px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>大马人该知道</h1>
+  <p>每条只讲四件事：发生了什么 · 影响谁 · 你要做什么 · 截止日期</p>
+</header>
+<main>
+  <div class="tabs">
+    <button class="chip on" data-view="feed">最新指引</button>
+    <button class="chip" data-view="deadlines">截止日期</button>
+  </div>
+  <input id="q" placeholder="搜索：STR、报税、EPF、护照…">
+  <div class="filters" id="cats"></div>
+  <div id="out"></div>
+</main>
+<footer>
+  所有内容附官方来源链接，请以官方公告为准。本站不代表任何政党或机构，只整理与公民切身相关的信息。
+</footer>
+<script>
+const CATS=["全部","钱包与补助","税务与公积金","证件与交通","工作与权益","生活与公共服务","重要日期"];
+let items=[],view="feed",cat="全部",q="";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kuala_Lumpur"})).setHours(0,0,0,0);
+const daysLeft=d=>Math.round((new Date(d+"T00:00:00")-today())/864e5);
+function dueText(d){if(!d)return"";const n=daysLeft(d);return n<0?`已截止（${d}）`:n===0?"今天截止":`还剩 ${n} 天（${d}）`}
+function match(it){if(cat!=="全部"&&it.category!==cat)return false;if(!q)return true;
+  return JSON.stringify([it.title,it.what,it.impact,it.who,it.actions]).toLowerCase().includes(q)}
+function card(it){return `<article class="card" id="${esc(it.id)}">
+  <div class="meta"><span class="tag">${esc(it.category)}</span>${(it.who||[]).map(w=>`<span>#${esc(w)}</span>`).join("")}
+  ${it.deadline?`<span class="due">⏰ ${esc(dueText(it.deadline))}</span>`:""}${it.effective?`<span>生效：${esc(it.effective)}</span>`:""}</div>
+  <h2>${esc(it.title)}</h2>
+  <div class="sec"><b>发生了什么</b>${esc(it.what)}</div>
+  <div class="sec"><b>影响谁</b>${esc(it.impact)}</div>
+  <div class="sec"><b>你要做什么</b><ol>${(it.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ol></div>
+  <div class="sec src"><b>来源 · 更新于 ${esc(it.updated)}</b>${(it.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`).join("")}</div>
+</article>`}
+function render(){
+  $("#cats").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
+  const list=items.filter(match);
+  if(view==="feed"){
+    const s=[...list].sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
+    $("#out").innerHTML=s.length?s.map(card).join(""):`<p class="empty">没有符合的内容</p>`;
+  }else{
+    const d=list.filter(i=>i.deadline&&daysLeft(i.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline));
+    $("#out").innerHTML=d.length?`<table><tr><th>截止</th><th>事项</th><th>剩余</th></tr>${d.map(i=>`<tr><td>${esc(i.deadline)}</td><td><a href="#${esc(i.id)}" data-jump="${esc(i.id)}">${esc(i.title)}</a></td><td class="due">${daysLeft(i.deadline)} 天</td></tr>`).join("")}</table>`:`<p class="empty">目前没有即将到期的事项</p>`;
+  }
+}
+document.addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.view){view=t.dataset.view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b===t));render()}
+  if(t.dataset.cat){cat=t.dataset.cat;render()}
+  if(t.dataset.jump){view="feed";document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view==="feed"));render()}});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{items=d;render()}).catch(()=>{$("#out").innerHTML=`<p class="empty">内容加载失败</p>`});
+</script>
+</body>
+</html>
