@@ -147,6 +147,8 @@ def main():
         print(f"{name}: {len(got)} 条")
         for t, l, d, dt in got:
             t = t.rsplit(" - ", 1)[0] if " - " in t else t
+            if not has_zh(t):
+                continue
             picked.append({"title": t, "source": name, "link": l, "published": dt.isoformat(timespec="seconds"), "summary": "", "lang": "zh"})
     # 3) 再补上直连媒体各自的头几条（中文新闻主要来自这里）
     picked += list(by_key.values())
