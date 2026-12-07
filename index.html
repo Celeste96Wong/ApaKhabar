@@ -25,6 +25,7 @@ input#q{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:
 .sec{margin:10px 0 0}.sec b{display:block;font-size:13px;color:var(--mute);letter-spacing:.04em}
 ol{margin:4px 0 0;padding-left:20px}
 .src a{color:var(--accent);font-size:14px;margin-right:12px}
+.news{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin:14px 0}.news h3{margin:12px 0 4px;font-size:16px}.news li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none}.news li:last-child{border:0}.news ul{padding:0;margin:0}.news a{color:var(--ink);text-decoration:none}.news a:hover{color:var(--accent)}.news small{color:var(--mute);margin-left:6px}.h2t{font-size:15px;color:var(--mute);margin:22px 0 0}
 .empty{color:var(--mute);text-align:center;padding:40px}
 footer{max-width:860px;margin:auto;padding:20px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
@@ -50,7 +51,7 @@ td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font
 </footer>
 <script>
 const CATS=["全部","钱包与补助","税务与公积金","证件与交通","工作与权益","生活与公共服务","重要日期"];
-let items=[],view="feed",cat="全部",q="";
+let items=[],heads={items:[]},view="feed",cat="全部",q="";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kuala_Lumpur"})).setHours(0,0,0,0);
@@ -67,12 +68,17 @@ function card(it){return `<article class="card" id="${esc(it.id)}">
   <div class="sec"><b>你要做什么</b><ol>${(it.actions||[]).map(a=>`<li>${esc(a)}</li>`).join("")}</ol></div>
   <div class="sec src"><b>来源 · 更新于 ${esc(it.updated)}</b>${(it.sources||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>`).join("")}</div>
 </article>`}
+function ago(t){const m=Math.round((Date.now()-new Date(t))/6e4);return m<60?`${m} 分钟前`:m<1440?`${Math.round(m/60)} 小时前`:`${Math.round(m/1440)} 天前`}
+function newsBlock(){const L=heads.items.filter(h=>!q||h.title.toLowerCase().includes(q));if(!L.length)return"";
+  const li=a=>a.map(h=>`<li><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.title)}</a><small>${esc(h.source)} · ${ago(h.published)}</small></li>`).join("");
+  const zh=L.filter(h=>h.lang==="zh"),en=L.filter(h=>h.lang!=="zh");
+  return `<section class="news"><h3>今日大马要闻 <small>每天自动更新 3 次${heads.updated?" · 最近 "+ago(heads.updated):""}</small></h3>${zh.length?`<ul>${li(zh.slice(0,10))}</ul>`:""}${en.length?`<h3>English headlines</h3><ul>${li(en.slice(0,10))}</ul>`:""}</section>`}
 function render(){
   $("#cats").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
   const list=items.filter(match);
   if(view==="feed"){
     const s=[...list].sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
-    $("#out").innerHTML=s.length?s.map(card).join(""):`<p class="empty">没有符合的内容</p>`;
+    $("#out").innerHTML=(cat==="全部"?newsBlock():"")+(cat==="全部"&&s.length?`<div class="h2t">影响与行动指引</div>`:"")+(s.length?s.map(card).join(""):`<p class="empty">没有符合的内容</p>`);
   }else{
     const d=list.filter(i=>i.deadline&&daysLeft(i.deadline)>=0).sort((a,b)=>a.deadline.localeCompare(b.deadline));
     $("#out").innerHTML=d.length?`<table><tr><th>截止</th><th>事项</th><th>剩余</th></tr>${d.map(i=>`<tr><td>${esc(i.deadline)}</td><td><a href="#${esc(i.id)}" data-jump="${esc(i.id)}">${esc(i.title)}</a></td><td class="due">${daysLeft(i.deadline)} 天</td></tr>`).join("")}</table>`:`<p class="empty">目前没有即将到期的事项</p>`;
@@ -83,7 +89,7 @@ document.addEventListener("click",e=>{const t=e.target;
   if(t.dataset.cat){cat=t.dataset.cat;render()}
   if(t.dataset.jump){view="feed";document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view==="feed"));render()}});
 $("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
-fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{items=d;render()}).catch(()=>{$("#out").innerHTML=`<p class="empty">内容加载失败</p>`});
+Promise.all([fetch("data/items.json",{cache:"no-store"}).then(r=>r.json()),fetch("data/headlines.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]}))]).then(([d,h])=>{items=d;heads=h;render()}).catch(()=>{$("#out").innerHTML=`<p class="empty">内容加载失败</p>`});
 </script>
 </body>
 </html>

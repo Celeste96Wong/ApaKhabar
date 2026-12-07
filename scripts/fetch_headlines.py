@@ -1,0 +1,34 @@
+"""抓取马来西亚每日重大新闻（Google 新闻“头条”已按重要性排序），写入 data/headlines.json。
+每次覆盖，只保留最近 36 小时，中英文各取前 15 条。"""
+import json, sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from fetch_sources import fetch, parse_rss, norm_title
+
+ROOT = Path(__file__).resolve().parent.parent
+FEEDS = [
+    ("zh", "https://news.google.com/rss?hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
+    ("en", "https://news.google.com/rss/topics/CAAqIQgKIhtDQkFTRGdvSUwyMHZNRE5xWjNJU0FtVnVLQUFQAQ?hl=en-MY&gl=MY&ceid=MY:en"),
+    ("en", "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"),
+]
+cutoff = datetime.now(timezone.utc) - timedelta(hours=36)
+out, seen = [], set()
+for lang, url in FEEDS:
+    try:
+        items = parse_rss(fetch(url), "")
+    except Exception as e:
+        print(f"[跳过] {url}: {e}", file=sys.stderr); continue
+    n = 0
+    for i in items:
+        if datetime.fromisoformat(i["published"]) < cutoff: continue
+        t = i["title"]; src = ""
+        if " - " in t: t, src = t.rsplit(" - ", 1)
+        k = norm_title(t)
+        if k in seen: continue
+        seen.add(k); n += 1
+        out.append({"title": t, "source": src, "link": i["link"], "published": i["published"], "lang": lang})
+        if n >= 15: break
+if out:
+    (ROOT / "data/headlines.json").write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+print(f"头条 {len(out)} 条")
