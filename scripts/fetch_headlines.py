@@ -12,8 +12,8 @@ FEEDS = [
     ("en", "https://news.google.com/rss?hl=zh-CN&gl=MY&ceid=MY:zh-Hans"),
     ("en", "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en"),
 ]
-MY_OUTLETS = ["nst", "star", "malaysiakini", "malay mail", "bernama", "free malaysia today", "fmt", "the edge",
-    "the sun", "vibes", "sinar", "harian metro", "berita harian", "utusan", "kosmo", "astro awani", "awani", "says",
+MY_OUTLETS = ["nst online", "new straits times", "the star", "malaysiakini", "malay mail", "bernama", "free malaysia today", "the edge",
+    "the sun", "vibes", "sinar", "harian metro", "berita harian", "utusan", "kosmo", "astro awani", "awani", "says.com",
     "lowyat", "soyacincau", "daily express", "borneo post", "dayak daily", "businesstoday", "focus malaysia",
     "星洲", "东方", "東方", "南洋", "光华", "光明", "中国报", "当今大马", "sin chew", "oriental daily", "china press", "kwongwah"]
 def is_my(src): return any(k in src.lower() for k in MY_OUTLETS)
@@ -35,7 +35,7 @@ for lang, url in FEEDS:
         if k in seen: continue
         seen.add(k); n += 1
         out.append({"title": t, "source": src, "link": i["link"], "published": i["published"], "lang": lang})
-        if n >= 15: break
+        if n >= 20: break
 if out:
     (ROOT / "data/headlines.json").write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": out}, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"头条 {len(out)} 条")
